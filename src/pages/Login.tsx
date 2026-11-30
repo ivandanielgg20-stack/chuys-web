@@ -118,9 +118,14 @@ export default function Login() {
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-ink text-white">
-      {/* Fondo con brillo de la marca */}
-      <div className="pointer-events-none absolute -right-40 -top-40 size-[28rem] rounded-full bg-chuys-orange/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-48 -left-32 size-[26rem] rounded-full bg-chuys-yellow/10 blur-3xl" />
+      {/* Brillo de la marca con degradados (sin filtro blur: Safari lo dibuja como un recuadro) */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(circle at 90% 5%, rgb(240 124 34 / 0.26), transparent 42%), radial-gradient(circle at 5% 100%, rgb(245 200 66 / 0.10), transparent 40%)',
+        }}
+      />
 
       <div className="relative mx-auto flex min-h-dvh max-w-md flex-col px-6 pb-10 pt-8">
         <div className="flex items-center justify-between">

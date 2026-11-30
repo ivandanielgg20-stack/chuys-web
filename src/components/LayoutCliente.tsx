@@ -3,6 +3,7 @@ import { useLocation, useOutlet } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { BarraInferior } from '@/components/BarraInferior';
 import { CargandoPantalla } from '@/components/CargandoPantalla';
+import { InstalarApp } from '@/components/InstalarApp';
 import { useYo } from '@/hooks/queries';
 
 // Pantallas que tienen su propia barra de acción abajo y ocultan la navegación
@@ -43,6 +44,7 @@ export function LayoutCliente() {
           </motion.main>
         </AnimatePresence>
         {mostrarBarra && <BarraInferior />}
+        {mostrarBarra && <InstalarApp />}
       </div>
     </div>
   );

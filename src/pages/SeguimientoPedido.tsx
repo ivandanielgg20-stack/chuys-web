@@ -98,7 +98,10 @@ export default function SeguimientoPedido() {
     <div>
       {/* ---------- Parte oscura ---------- */}
       <section className="relative overflow-hidden bg-ink px-5 pb-16 pt-6 text-white">
-        <div className="pointer-events-none absolute left-1/2 top-24 size-80 -translate-x-1/2 rounded-full bg-chuys-orange/15 blur-3xl" />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 50% 45%, rgb(240 124 34 / 0.16), transparent 50%)' }}
+        />
         <div className="relative flex items-center justify-between">
           <button type="button" onClick={() => navigate('/pedidos')} className="grid size-11 place-items-center rounded-2xl bg-white/8 ring-1 ring-white/10" aria-label="Regresar">
             <ChevronLeft className="size-5" />

@@ -94,7 +94,8 @@ export function HamburguesaAnimada() {
       })}
       {/* sombra */}
       <motion.div
-        className="mt-3 h-3 w-40 rounded-[50%] bg-black/40 blur-sm"
+        className="mt-3 h-4 w-44"
+        style={{ background: 'radial-gradient(ellipse at center, rgb(0 0 0 / 0.5), transparent 70%)' }}
         initial={{ scaleX: 0.4, opacity: 0 }}
         animate={{ scaleX: 1, opacity: 1 }}
         transition={{ delay: 0.2, duration: 0.6 }}

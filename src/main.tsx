@@ -26,6 +26,15 @@ const queryClient = new QueryClient({
   },
 });
 
+// Service Worker (PWA): solo en producción, para no interferir con la recarga de Vite
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // Si el navegador no lo permite (ej. sin HTTPS) la app sigue funcionando normal
+    });
+  });
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>

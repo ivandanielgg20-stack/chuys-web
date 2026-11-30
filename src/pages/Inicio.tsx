@@ -75,7 +75,10 @@ export default function Inicio() {
     <div>
       {/* ---------- Encabezado oscuro ---------- */}
       <header className="relative overflow-hidden bg-ink px-5 pb-16 pt-6 text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-chuys-orange/20 blur-3xl" />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(circle at 100% 0%, rgb(240 124 34 / 0.22), transparent 45%)' }}
+        />
         <div className="relative flex items-center justify-between">
           <Logo className="w-16" />
           <Link to="/carrito" className="relative grid size-12 place-items-center rounded-2xl bg-white/8 ring-1 ring-white/10 transition hover:bg-white/12" aria-label="Carrito">
