@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Paleta y tipografía tomadas del logo y del mockup de Los Chuys
+   ============================================================ */
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-chuys-orange: #f07c22;
+  --color-chuys-orange-dark: #d8670f;
+  --color-chuys-yellow: #f5c842;
+  --color-chuys-red: #d9382b;
+  --color-chuys-green: #3dbb6c;
+
+  --color-ink: #121212;
+  --color-ink-2: #1b1b1b;
+  --color-ink-3: #262626;
+  --color-ink-4: #3a3a3a;
+
+  --color-cream: #f4f1ec;
+  --color-cream-2: #ebe6de;
+  --color-cream-3: #ddd6cb;
+
+  --radius-4xl: 2rem;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-pulse-ring: pulse-ring 1.8s var(--ease-spring) infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(240 124 34 / 0.55);
+    }
+    80%,
+    100% {
+      box-shadow: 0 0 0 12px rgb(240 124 34 / 0);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ink font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  ::selection {
+    @apply bg-chuys-yellow text-ink;
+  }
+}
+
+@layer components {
+  .skeleton {
+    background: linear-gradient(90deg, #e7e1d7 25%, #f2ede5 50%, #e7e1d7 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .skeleton-dark {
+    background: linear-gradient(90deg, #222 25%, #2e2e2e 50%, #222 75%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-cream-3 bg-white px-4 py-3.5 text-[15px] text-ink outline-none transition placeholder:text-ink/40 focus:border-chuys-orange focus:ring-4 focus:ring-chuys-orange/15;
+  }
+
+  .input-dark {
+    @apply w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 text-[15px] text-white outline-none transition placeholder:text-white/35 focus:border-chuys-orange focus:ring-4 focus:ring-chuys-orange/20;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pb-safe {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  }
+}
